@@ -1,0 +1,48 @@
+If you have a brand new server, you can use the nekro-agent-toolkit as instructed below and quickly deploy nekro-agent.
+
+> [!NOTE]
+> This tutorial uses RockyOS 9 as an example. If you are using a different system, you just need to switch to the corresponding version.
+
+## Step 1, prepare the environment
+
+* Download pipx
+```bash
+sudo dnf update -y
+sudo dnf install -y python3 python3-pip
+pipx ensurepath
+pip install pipx
+```
+
+* Download Docker
+
+> [Refer to the RockyOS documentation](https://docs.rockylinux.org/9/gemstones/containers/docker/)
+
+```bash
+sudo dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
+sudo dnf -y install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo systemctl --now enable docker
+
+# For Non-root User to use docker.
+# Add the current user
+sudo usermod -a -G docker $(whoami)
+# Add a specific user
+sudo usermod -a -G docker custom-user
+```
+
+* Download nekro-agent-toolkit
+```bash
+pipx install nekro-agent-toolkit
+# (Optional) Use na-cli
+echo "alias na-cli='nekro-agent-toolkit'" >> ~/.bashrc 
+
+# For Upgrade.
+pipx upgrade nekro-agent-toolkit
+```
+
+## Step2:Download the nekro-agent through the nekro-agent-toolkit
+```bash
+nekro-agent-toolkit -sd ~/srv/nekro-agent
+nekro-agent-toolkit -i
+```
+
+## Step3:Down
