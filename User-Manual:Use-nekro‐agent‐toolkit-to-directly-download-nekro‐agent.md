@@ -3,6 +3,15 @@ If you have a brand new server, you can use the nekro-agent-toolkit as instructe
 > [!CAUTION]
 > When you are asked to enter the administrator account password to obtain higher privileges, you should check if the failure is due to network issues.If there is a network issue, please do not continue the operation and make sure your network is working well before trying again.
 
+> [!WARNING]
+> ### NekroAgent installation instructions： 
+> 
+>   [快速开始#基本配置](/docs/02_quick_start/quickstart.html#基本配置)
+> 
+>   [NapCat登陆并修改默认密码](/docs/02_quick_start/config/protocol.html)
+>
+>   [NekroAgent相关项配置](/docs/02_quick_start/config/system.html)
+
 # For Linux users, you can refer to do it this way
 
 > [!NOTE]
@@ -199,4 +208,5 @@ networks:
 
 ## Step3:Finished
 ![Effect image](https://github.com/user-attachments/assets/fb630416-b68c-48bd-af8b-e725c6fe37a5)
+
 
