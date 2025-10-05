@@ -4,6 +4,8 @@ If you have a brand new server, you can use the nekro-agent-toolkit as instructe
 
 > [!NOTE]
 > This tutorial uses RockyOS 9 as an example. If you are using a different system, you just need to switch to the corresponding version.
+> 
+> If you are a Mac user, you can also roughly refer to the operations of Linux users, but replace the package manager with `Homebrew` and Docker with `Orbstack` (Orbstack is good, it integrates Docker and Docker Compose).
 
 ## Step 1, prepare the environment
 
@@ -51,3 +53,49 @@ nekro-agent-toolkit -i
 
 # For Windows users, you can refer to do it this way
 
+
+## Step 1, prepare the environment
+
+* Download pipx
+```bash
+winget install  Python.Python.3.11
+
+# pip换源:https://mirrors.tuna.tsinghua.edu.cn/help/pypi/
+pip install pipx
+python -m pipx ensurepath
+```
+
+* Download docker compose
+```bash
+winget install --id=Docker.DockerDesktop -e
+
+# docker换源(后面路径里面改文件): dir ~\.docker\daemon.json
+
+# Optional
+winget install --id=Docker.DockerCompose -e
+```
+
+* Download nekro-agent-toolkit
+```bash
+pipx install nekro-agent-toolkit
+
+# (Optional) Use na-cli
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+$myProfile = $PROFILE.CurrentUserCurrentHost
+if (!(Test-Path (Split-Path $myProfile))) {
+    New-Item -Path (Split-Path $myProfile) -ItemType Directory -Force
+}
+Add-Content -Path $myProfile -Value "Set-Alias na-cli nekro-agent-toolkit"
+. $myProfile # Or open a new terminal
+
+# For Upgrade.
+pipx upgrade nekro-agent-toolkit
+```
+
+## Step2:Download the nekro-agent through the nekro-agent-toolkit
+```bash
+nekro-agent-toolkit -sd $HOME/Desktop/NekroAgent # The Windows policy is strange, ~ is the current directory.
+nekro-agent-toolkit -i
+```
+
+## Step3:Finished
