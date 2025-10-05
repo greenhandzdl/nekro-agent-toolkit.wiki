@@ -56,6 +56,9 @@ nekro-agent-toolkit -i
 
 # For Windows users, you can refer to do it this way
 
+> [!WARNING]
+> If your computer does not meet the requirements of CPU: 64-bit CPU, and must support virtualization technology (such as Intel VT or AMD-V), please use a virtual machine to install Linux and follow the Linux user's operation guide above.
+
 
 ## Step 1, prepare the environment
 
