@@ -198,3 +198,5 @@ networks:
 > The backup does not back up the docker compose file, so when you need to redeploy on the Windows platform, you need to manually modify and continue the script installation at this step.
 
 ## Step3:Finished
+![Effect image](https://github.com/user-attachments/assets/fb630416-b68c-48bd-af8b-e725c6fe37a5)
+
