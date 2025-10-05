@@ -58,6 +58,8 @@ nekro-agent-toolkit -i
 
 > [!WARNING]
 > If your computer does not meet the requirements of CPU: 64-bit CPU, and must support virtualization technology (such as Intel VT or AMD-V), please use a virtual machine to install Linux and follow the Linux user's operation guide above.
+>
+> On Windows, there is no need for elevated privileges. If you do not have `sudo`, please do not elevate privileges, as it will cause ugly errors.
 
 
 ## Step 1, prepare the environment
@@ -103,7 +105,96 @@ pipx upgrade nekro-agent-toolkit
 ## Step2:Download the nekro-agent through the nekro-agent-toolkit
 ```bash
 nekro-agent-toolkit -sd $HOME/Desktop/NekroAgent # The Windows policy is strange, ~ is the current directory.
-nekro-agent-toolkit -i
+nekro-agent-toolkit -i # Due to certain reasons, he will fall into a retry loop at the docker compose up -d stage.
 ```
+
+> [!CAUTION]
+> Due to the settings in the upstream docker compose file and the file conversion issue between Windows and Unix, you need to manually modify the following content in the setting file to make the docker compose up -d work normally. Here, I take the with-napcat version as an example:
+```yaml
+services:
+  # PostgreSQL 服务
+  nekro_postgres:
+    image: postgres:14
+    container_name: ${INSTANCE_NAME:-}nekro_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DATABASE}
+    volumes:
+      - nekro_postgres_data:/var/lib/postgresql/data
+    networks:
+      - nekro_network
+    restart: unless-stopped
+
+  # Qdrant 服务
+  nekro_qdrant:
+    image: qdrant/qdrant
+    container_name: ${INSTANCE_NAME:-}nekro_qdrant
+    environment:
+      - QDRANT__SERVICE__API_KEY=${QDRANT_API_KEY:-}
+    volumes:
+      - nekro_qdrant_data:/qdrant/storage
+    networks:
+      - nekro_network
+    restart: unless-stopped
+
+  # 主服务 - 修复卷挂载
+  nekro_agent:
+    image: kromiose/nekro-agent:latest
+    container_name: ${INSTANCE_NAME:-}nekro_agent
+    environment:
+      - NEKRO_INSTANCE_NAME=${INSTANCE_NAME:-}nekro_agent
+      - NEKRO_DATA_DIR=/app/data  # Revision 1:改为容器内固定路径
+      - NEKRO_EXPOSE_PORT=${NEKRO_EXPOSE_PORT:-8021}
+      - NEKRO_POSTGRES_HOST=${POSTGRES_HOST}
+      - NEKRO_POSTGRES_PORT=5432
+      - NEKRO_POSTGRES_USER=${POSTGRES_USER}
+      - NEKRO_POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - NEKRO_POSTGRES_DATABASE=${POSTGRES_DATABASE}
+      - NEKRO_RUN_IN_DOCKER=true
+      - NEKRO_ADMIN_PASSWORD=${NEKRO_ADMIN_PASSWORD:-}
+      - ONEBOT_ACCESS_TOKEN=${ONEBOT_ACCESS_TOKEN:-}
+      - NEKRO_QDRANT_URL=${QDRANT_URL}
+      - NEKRO_QDRANT_API_KEY=${QDRANT_API_KEY:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${NEKRO_DATA_DIR}:/app/data:rw  # Revision 2:修复挂载格式
+    depends_on:
+      - nekro_postgres
+      - nekro_qdrant
+    ports:
+      - "${NEKRO_EXPOSE_PORT:-8021}:8021"
+    networks:
+      - nekro_network
+    restart: unless-stopped
+
+  # Napcat 服务 - 修复卷挂载
+  nekro_napcat:
+    image: mlikiowa/napcat-docker
+    container_name: ${INSTANCE_NAME:-}nekro_napcat
+    ports:
+      - "${NAPCAT_EXPOSE_PORT:-6099}:6099"
+    volumes:
+      - ${NEKRO_DATA_DIR}:/app/nekro_agent_data:rw
+      - ${NEKRO_DATA_DIR}/napcat_data/QQ:/app/.config/QQ:rw
+      - ${NEKRO_DATA_DIR}/napcat_data/napcat:/app/napcat/config:rw
+    networks:
+      - nekro_network
+    restart: unless-stopped
+
+volumes:
+  nekro_postgres_data:
+    name: ${INSTANCE_NAME:-}nekro_postgres_data
+  nekro_qdrant_data:
+    name: ${INSTANCE_NAME:-}nekro_qdrant_data
+
+networks:
+  nekro_network:
+    name: ${INSTANCE_NAME:-}nekro_network
+    driver: bridge
+```
+
+> [!NOTE]
+> The backup does not back up the docker compose file, so when you need to redeploy on the Windows platform, you need to manually modify and continue the script installation at this step.
 
 ## Step3:Finished
