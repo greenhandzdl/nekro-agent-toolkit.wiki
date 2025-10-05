@@ -1,5 +1,8 @@
 If you have a brand new server, you can use the nekro-agent-toolkit as instructed below and quickly deploy nekro-agent.
 
+> [!WARN]
+> When you are asked to enter the administrator account password to obtain higher privileges, you should check if the failure is due to network issues.
+
 # For Linux users, you can refer to do it this way
 
 > [!NOTE]
