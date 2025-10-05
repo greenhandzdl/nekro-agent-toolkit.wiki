@@ -80,6 +80,8 @@ winget install --id=Docker.DockerDesktop -e
 # Optional
 winget install --id=Docker.DockerCompose -e
 ```
+> [!NOTE]
+> You should run the Docker Desktop application, because the function of Docker Desktop is similar to a daemon.
 
 * Download nekro-agent-toolkit(`v1.4.1` above)
 ```bash
