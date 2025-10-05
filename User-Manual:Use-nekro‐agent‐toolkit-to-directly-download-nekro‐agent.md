@@ -1,5 +1,7 @@
 If you have a brand new server, you can use the nekro-agent-toolkit as instructed below and quickly deploy nekro-agent.
 
+# For Linux users, you can refer to do it this way
+
 > [!NOTE]
 > This tutorial uses RockyOS 9 as an example. If you are using a different system, you just need to switch to the corresponding version.
 
@@ -45,4 +47,7 @@ nekro-agent-toolkit -sd ~/srv/nekro-agent
 nekro-agent-toolkit -i
 ```
 
-## Step3:Down
+## Step3:Finished
+
+# For Windows users, you can refer to do it this way
+
