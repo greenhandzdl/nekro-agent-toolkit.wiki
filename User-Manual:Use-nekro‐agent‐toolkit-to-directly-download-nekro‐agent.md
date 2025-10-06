@@ -28,8 +28,8 @@ If you have a brand new server, you can use the nekro-agent-toolkit as instructe
 ```bash
 sudo dnf update -y
 sudo dnf install -y python3 python3-pip
+pip3 install pipx
 pipx ensurepath
-pip install pipx
 ```
 
 * Download Docker
