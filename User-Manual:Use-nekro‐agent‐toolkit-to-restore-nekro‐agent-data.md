@@ -5,7 +5,11 @@
 > [!NOTE]
 > This feature partly depends on zstd, and it's even better if you have zstd.
 > 
-> On windows:winget install --id=Meta.Zstandard -e
+> On Windows:`winget install --id=Meta.Zstandard -e`
+>
+> On RockyOS:`dnf install -y zstd`
+>
+> This feature relies on the Docker image `ubuntu:latest`. Please run `docker pull ubuntu:latest` before using it.
 
 ## Step 0: Get your recovery package
 ```bash
