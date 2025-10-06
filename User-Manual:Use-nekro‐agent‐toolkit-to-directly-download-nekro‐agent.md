@@ -12,6 +12,9 @@ If you have a brand new server, you can use the nekro-agent-toolkit as instructe
 >
 >   [NekroAgent相关项配置](/docs/02_quick_start/config/system.html)
 
+> [!NOTE]
+> This script has a default permission of 0o777. If you have prepared user namespace remapping, you can manually change it to the desired permission after installation.
+
 # For Linux users, you can refer to do it this way
 
 > [!NOTE]
