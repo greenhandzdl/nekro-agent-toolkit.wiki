@@ -1,7 +1,3 @@
-
-> [!NOTE]
-> Please confirm that you have prepared the environment as per the previous article and have the recovery package prepared using the nekro-agent-toolkit.
-
 > [!NOTE]
 > This feature partly depends on zstd, and it's even better if you have zstd.
 > 
@@ -12,6 +8,8 @@
 > This feature relies on the Docker image `ubuntu:latest`. Please run `docker pull ubuntu:latest` before using it.
 
 ## Step 0: Get your recovery package
+> [!NOTE]
+> Please confirm that you have prepared the environment as per the previous article and have the recovery package prepared using the nekro-agent-toolkit.
 ```bash
 [root@www ~]# na-cli -sd ~/srv/nekro_agent
 Default data directory set to: /root/srv/nekro_agent
