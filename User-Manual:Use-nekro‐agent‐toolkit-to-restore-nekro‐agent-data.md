@@ -2,6 +2,11 @@
 > [!NOTE]
 > Please confirm that you have prepared the environment as per the previous article and have the recovery package prepared using the nekro-agent-toolkit.
 
+> [!NOTE]
+> This feature partly depends on zstd, and it's even better if you have zstd.
+> 
+> On windows:winget install --id=Meta.Zstandard -e
+
 ## Step 0: Get your recovery package
 ```bash
 [root@www ~]# na-cli -sd ~/srv/nekro_agent
