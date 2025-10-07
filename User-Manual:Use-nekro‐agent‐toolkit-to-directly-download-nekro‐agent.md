@@ -6,11 +6,11 @@ If you have a brand new server, you can use the nekro-agent-toolkit as instructe
 > [!WARNING]
 > ### NekroAgent installation instructions： 
 > 
->   [快速开始#基本配置](/docs/02_quick_start/quickstart.html#基本配置)
+>   [快速开始#基本配置](https://doc.nekro.ai/docs/02_quick_start/quickstart.html#基本配置)
 > 
->   [NapCat登陆并修改默认密码](/docs/02_quick_start/config/protocol.html)
+>   [NapCat登陆并修改默认密码](https://doc.nekro.ai/docs/02_quick_start/config/protocol.html)
 >
->   [NekroAgent相关项配置](/docs/02_quick_start/config/system.html)
+>   [NekroAgent相关项配置](https://doc.nekro.ai/docs/02_quick_start/config/system.html)
 
 > [!NOTE]
 > This script has a default permission of 0o777. If you have prepared user namespace remapping, you can manually change it to the desired permission after installation.
