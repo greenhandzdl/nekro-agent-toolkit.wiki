@@ -15,7 +15,7 @@ If you have a brand new server, you can use the nekro-agent-toolkit as instructe
 > [!NOTE]
 > This script has a default permission of 0o777. If you have prepared user namespace remapping, you can manually change it to the desired permission after installation.
 
-# For Linux users, you can refer to do it this way
+# For Linux And Mac users, you can refer to do it this way
 
 > [!NOTE]
 > This tutorial uses RockyOS 9 as an example. If you are using a different system, you just need to switch to the corresponding version.
