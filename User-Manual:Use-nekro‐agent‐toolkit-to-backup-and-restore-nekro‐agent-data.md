@@ -41,3 +41,6 @@ Use default directory? This is equivalent to running: nekro-agent-toolkit -ri /r
 Continue? (y/N): 
 
 ```
+
+> [!NOTE]
+> If you encounter a retry dilemma when starting the service while restoring a backup package on the Windows platform, you can refer to the installation section to modify the path to a Unix-compatible path.
