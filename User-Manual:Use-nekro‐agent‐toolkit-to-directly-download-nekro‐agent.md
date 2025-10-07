@@ -121,7 +121,7 @@ nekro-agent-toolkit -i # Due to certain reasons, the script will fall into a ret
 ```
 
 > [!CAUTION]
-> Due to the file conversion issue between Windows and Unix, you need to manually modify the following content in the `.env` file to make the docker compose up -d work normally. Here, I take my `.env` as an example:
+> Due to the file conversion issue between Windows and Unix, you need to manually modify the following content in the `.env` file to make the `docker compose up -d` work normally.At this step, the script will kindly ask if your .env is ready, please set it up after the script initializes .env. Here, I take my `.env` as an example:
 ```yaml
 # .env
 # 数据目录(旧，你需要改成兼容的）
