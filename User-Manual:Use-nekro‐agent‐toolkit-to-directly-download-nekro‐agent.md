@@ -117,7 +117,7 @@ pipx upgrade nekro-agent-toolkit
 ## Step2:Download the nekro-agent through the nekro-agent-toolkit
 ```bash
 nekro-agent-toolkit -sd $HOME/Desktop/NekroAgent # The Windows policy is strange, ~ is the current directory.
-nekro-agent-toolkit -i # Due to certain reasons, he will fall into a retry loop at the docker compose up -d stage.
+nekro-agent-toolkit -i # Due to certain reasons, the script will fall into a retry loop at the docker compose up -d stage.
 ```
 
 > [!CAUTION]
@@ -129,11 +129,27 @@ NEKRO_DATA_DIR=C:\Users\Administrator\Desktop\na
 
 # 数据目录
 NEKRO_DATA_DIR=/Users/Administrator/Desktop/na
+
+# If your data directory is on another disk, you can mount the other disk to the C drive and then perform directory conversion.
 ```
 
 
 > [!NOTE]
 > The backup does not back up the docker compose file, so when you need to redeploy on the Windows platform, you need to manually modify and continue the script installation at this step.
+
+> [!NOTE]
+> If you are very proficient in using Docker, you can use the `—dry-run` option provided by the script, as follows:
+
+```bash
+nekro-agent-toolkit -i --dry-run <data>
+cd <data>
+
+vim <data>/.env # Modify the file directory to make it compatible
+
+source .env
+docker compose pull
+docker compose up -d
+```
 
 ## Step3:Finished
 ![Effect image](https://github.com/user-attachments/assets/fb630416-b68c-48bd-af8b-e725c6fe37a5)
