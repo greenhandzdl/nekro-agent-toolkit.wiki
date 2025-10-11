@@ -5,6 +5,9 @@
 > 2.7M    data/nekro-agent
 > ```
 
+> [!CAUTION]
+> It is not recommended to use this container, as there may be some issues on non-Linux systems. (Note: This is a Docker in Docker container issue, and I am unable to resolve it.)
+
 ## Step 0, you need to install `Docker`.(`OrbStack` or `Docker Desktop`)
 
 ## Step 1, pull down the image for use
