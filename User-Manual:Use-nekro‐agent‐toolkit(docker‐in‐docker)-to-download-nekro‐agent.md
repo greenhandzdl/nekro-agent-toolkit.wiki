@@ -5,7 +5,7 @@
 > 2.7M    data/nekro-agent
 > ```
 
-## Step 0, you need to install `Docker`.
+## Step 0, you need to install `Docker`.(`OrbStack` or `Docker Desktop`)
 
 ## Step 1, pull down the image for use
 ```zsh
