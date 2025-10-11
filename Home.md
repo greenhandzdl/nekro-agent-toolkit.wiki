@@ -32,6 +32,16 @@ kubesre/docker-registry-mirrors： https://kubesre.xyz
   ]
 }
 ```
+Or use the following script to automatically switch sources.
+```bash
+#Linux / Macos
+curl -O https://raw.githubusercontent.com/greenhandzdl/nekro-agent-toolkit/refs/heads/main/tools/docker_mirror_setup_release.py
+python3 docker_mirror_setup_release.py
+# Windows
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/greenhandzdl/nekro-agent-toolkit/refs/heads/main/tools/docker_mirror_setup_release.py" -OutFile "docker_mirror_setup_release.py"
+python docker_mirror_setup_release.py
+```
+
 
 ## Encountered a problem?
 
