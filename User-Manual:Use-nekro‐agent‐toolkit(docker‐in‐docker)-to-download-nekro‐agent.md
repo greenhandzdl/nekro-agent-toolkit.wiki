@@ -22,7 +22,7 @@ docker run -d \
 ```
 
 ## Step two, enter the image to install or restore.
-``zsh
+```zsh
 docker exec -it $(docker ps | awk '$2 ~ "greenhandzdl/nekro-agent-toolkit" {print $1}') /bin/bash # Enter the container
 
 nekro-agent-toolkit -i # Install NekroAgent
