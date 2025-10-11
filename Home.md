@@ -20,6 +20,18 @@ kubesre/docker-registry-mirrors： https://kubesre.xyz
 
 ```
 
+```json
+// /etc/docker/daemon.json on linux
+// ~/.docker on windows
+{
+  "registry-mirrors": [
+    "https://docker.xuanyuan.me",
+    "https://docker.1ms.run",
+    "https://docker.ama.moe"
+  ]
+}
+```
+
 ## Encountered a problem?
 
 If you encounter a bug, you can open an issue and provide detailed information about your operating system, script version, and so on.
