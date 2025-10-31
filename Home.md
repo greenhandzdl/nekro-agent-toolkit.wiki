@@ -2,7 +2,7 @@
 
 ## For User.
 - [Use nekro-agent-toolkit to install nekro-agent](https://github.com/greenhandzdl/nekro-agent-toolkit/wiki/User-Manual:Use-nekro%E2%80%90agent%E2%80%90toolkit-to-directly-download-nekro%E2%80%90agent)
-- [Use nekro-agent-toolkit to migrate nekro-agent data](https://github.com/greenhandzdl/nekro-agent-toolkit/wiki/User-Manual:Use-nekro%E2%80%90agent%E2%80%90toolkit-to-backup-and-restore-nekro%E2%80%90agent-data)
+- [Use nekro-agent-toolkit to backup and restore your nekro-agent data](https://github.com/greenhandzdl/nekro-agent-toolkit/wiki/User-Manual:Use-nekro%E2%80%90agent%E2%80%90toolkit-to-backup-and-restore-nekro%E2%80%90agent-data)
 - [Use the pre-installed nekro-agent-toolkit container to download NekroAgent](https://github.com/greenhandzdl/nekro-agent-toolkit/wiki/User-Manual:Use-nekro%E2%80%90agent%E2%80%90toolkit(docker%E2%80%90in%E2%80%90docker)-to-download-nekro%E2%80%90agent)
 
 ## For Chinese User.
