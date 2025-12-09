@@ -59,6 +59,45 @@ LOG_FILE="/var/log/na_backup.log"
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 BACKUP_RETENTION=5  # 保留最新的5个备份
 
+# 重要：定义 nekro-agent-toolkit 的完整路径
+# 如果不在这些位置，请根据实际安装路径修改
+NEKRO_TOOLKIT="/root/.local/bin/nekro-agent-toolkit"
+
+# 尝试找到工具的路径（如果变量中的路径不存在）
+find_nekro_toolkit() {
+    # 检查预定义路径
+    if [ -x "$NEKRO_TOOLKIT" ]; then
+        echo "$NEKRO_TOOLKIT"
+        return 0
+    fi
+    
+    # 尝试在常见位置查找
+    local possible_paths=(
+        "/usr/local/bin/nekro-agent-toolkit"
+        "/usr/bin/nekro-agent-toolkit"
+        "/bin/nekro-agent-toolkit"
+        "$HOME/.local/bin/nekro-agent-toolkit"
+        "$HOME/bin/nekro-agent-toolkit"
+        "/opt/nekro-agent-toolkit"
+    )
+    
+    for path in "${possible_paths[@]}"; do
+        if [ -x "$path" ]; then
+            echo "$path"
+            return 0
+        fi
+    done
+    
+    # 尝试在PATH中查找
+    local path_in_env=$(which nekro-agent-toolkit 2>/dev/null)
+    if [ -n "$path_in_env" ] && [ -x "$path_in_env" ]; then
+        echo "$path_in_env"
+        return 0
+    fi
+    
+    return 1
+}
+
 # 函数：获取文件大小
 get_file_size() {
     local file=$1
@@ -91,20 +130,33 @@ if [ ! -d "$BACKUP_DIR" ]; then
     echo "[$TIMESTAMP] 创建备份目录: $BACKUP_DIR" >> "$LOG_FILE"
 fi
 
+# 查找并验证 nekro-agent-toolkit 可执行文件
+NEKRO_TOOLKIT_PATH=$(find_nekro_toolkit)
+if [ -z "$NEKRO_TOOLKIT_PATH" ]; then
+    echo "[$TIMESTAMP] 错误: 未找到 nekro-agent-toolkit 可执行文件" >> "$LOG_FILE"
+    echo "[$TIMESTAMP] 请检查工具是否已安装或手动设置 NEKRO_TOOLKIT 变量" >> "$LOG_FILE"
+    exit 1
+fi
+
+echo "[$TIMESTAMP] 使用工具路径: $NEKRO_TOOLKIT_PATH" >> "$LOG_FILE"
+
 # 执行备份并记录日志
 echo "[$TIMESTAMP] 开始执行nekro-agent备份..." >> "$LOG_FILE"
 echo "[$TIMESTAMP] 数据目录: $DATA_DIR" >> "$LOG_FILE"
 echo "[$TIMESTAMP] 备份目录: $BACKUP_DIR" >> "$LOG_FILE"
 
 # 执行备份命令
-nekro-agent-toolkit -b "$DATA_DIR" "$BACKUP_DIR" -y >> "$LOG_FILE" 2>&1
+"$NEKRO_TOOLKIT_PATH" -b "$DATA_DIR" "$BACKUP_DIR" -y >> "$LOG_FILE" 2>&1
 
 # 检查执行结果
 if [ $? -eq 0 ]; then
     echo "[$TIMESTAMP] 备份成功完成" >> "$LOG_FILE"
     
     # 切换到备份目录
-    cd "$BACKUP_DIR"
+    cd "$BACKUP_DIR" || {
+        echo "[$TIMESTAMP] 错误: 无法切换到备份目录 $BACKUP_DIR" >> "$LOG_FILE"
+        exit 1
+    }
     
     # 查找所有有效的备份文件
     valid_backups=()
@@ -112,7 +164,7 @@ if [ $? -eq 0 ]; then
         if is_valid_backup_file "$file"; then
             valid_backups+=("$file")
         fi
-    done < <(ls -1t na_backup_* 2>/dev/null)
+    done < <(ls -1t na_backup_* 2>/dev/null | head -20)  # 限制最多处理20个文件
     
     # 显示最新备份文件信息
     if [ ${#valid_backups[@]} -gt 0 ]; then
@@ -122,6 +174,8 @@ if [ $? -eq 0 ]; then
         echo "[$TIMESTAMP] 最新备份: $latest_backup" >> "$LOG_FILE"
         echo "[$TIMESTAMP] 备份大小: $backup_size" >> "$LOG_FILE"
         echo "[$TIMESTAMP] 备份时间: $backup_date" >> "$LOG_FILE"
+    else
+        echo "[$TIMESTAMP] 警告: 未找到有效的备份文件" >> "$LOG_FILE"
     fi
     
     # 清理旧的备份文件

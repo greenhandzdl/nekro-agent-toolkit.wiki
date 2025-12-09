@@ -41,7 +41,10 @@ python3 docker_mirror_setup_release.py
 Invoke-WebRequest -Uri "https://raw.githubusercontent.com/greenhandzdl/nekro-agent-toolkit/refs/heads/main/tools/docker_mirror_setup_release.py" -OutFile "docker_mirror_setup_release.py"
 python docker_mirror_setup_release.py
 ```
-
+## For Windows User.
+> OS Requirements: Windows 11 or later
+> 
+> Must Have `Winget` command.
 
 ## Encountered a problem?
 
