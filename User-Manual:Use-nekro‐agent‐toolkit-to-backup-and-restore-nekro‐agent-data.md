@@ -35,7 +35,7 @@ upgraded package nekro-agent-toolkit from 1.3.3 to 1.4.0 (location: /root/.local
 ```bash
 [root@www ~]# na-cli -sd ~/na_data
 Default data directory set to: /root/na_data
-[root@www ~]# na-cli -ri ~/na_backup_1759155204.tar.zstd 
+[root@www ~]# na-cli -ri ~/na_backup_1759155204.tar.zstd # Windows User Use --recovery and manually install nekro-agent service.
 Detected default data directory: /root/na_data
 Use default directory? This is equivalent to running: nekro-agent-toolkit -ri /root/na_backup_1759155204.tar.zstd /root/na_data
 Continue? (y/N): 

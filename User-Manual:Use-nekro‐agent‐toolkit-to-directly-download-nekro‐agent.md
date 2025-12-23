@@ -96,8 +96,10 @@ winget install --id=Docker.DockerCompose -e
 ```
 > [!NOTE]
 > You should run the Docker Desktop application, because the function of Docker Desktop is similar to a daemon.
+>
+> The above command can only run normally on Windows non-server versions; you can refer to the **HOME** interface introduction to install the corresponding **Python** and **Docker** software.
 
-* Download nekro-agent-toolkit(`v1.4.1` above)
+* Download nekro-agent-toolkit(`v1.4.19` above)
 ```bash
 pipx install nekro-agent-toolkit
 
@@ -117,7 +119,10 @@ pipx upgrade nekro-agent-toolkit
 ## Step2:Download the nekro-agent through the nekro-agent-toolkit
 ```bash
 nekro-agent-toolkit -sd $HOME/Desktop/NekroAgent # The Windows policy is strange, ~ is the current directory.
-nekro-agent-toolkit -i # Due to certain reasons, the script will fall into a retry loop at the docker compose up -d stage.
+nekro-agent-toolkit -i --dry-run <data>
+cd <data>
+
+vim <data>/.env # Modify the file directory to make it compatible
 ```
 
 > [!CAUTION]
@@ -128,7 +133,7 @@ nekro-agent-toolkit -i # Due to certain reasons, the script will fall into a ret
 NEKRO_DATA_DIR=C:\Users\Administrator\Desktop\na
 
 # 数据目录
-NEKRO_DATA_DIR=/Users/Administrator/Desktop/na
+NEKRO_DATA_DIR=/c/Users/Administrator/Desktop/na
 
 # If your data directory is on another disk, you can mount the other disk to the C drive and then perform directory conversion.
 ```
@@ -137,18 +142,13 @@ NEKRO_DATA_DIR=/Users/Administrator/Desktop/na
 > [!NOTE]
 > The backup does not back up the docker compose file, so when you need to redeploy on the Windows platform, you need to manually modify and continue the script installation at this step.
 
-> [!NOTE]
-> If you are very proficient in using Docker, you can use the `—dry-run` option provided by the script, as follows:
-
 ```bash
-nekro-agent-toolkit -i --dry-run <data>
-cd <data>
-
-vim <data>/.env # Modify the file directory to make it compatible
-
 source .env
+
 docker compose pull
-docker compose up -d
+docker pull kromiose/nekro-agent-sandbox
+docker compose up --env-file .env -d
+
 ```
 
 ## Step3:Finished

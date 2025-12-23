@@ -24,6 +24,7 @@ kubesre/docker-registry-mirrors： https://kubesre.xyz
 ```json
 // /etc/docker/daemon.json on linux
 // ~/.docker on windows
+// /c/ProgramData/docker/config/daemon.json on windows
 {
   "registry-mirrors": [
     "https://docker.xuanyuan.me",
@@ -42,9 +43,13 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/greenhandzdl/nekro-age
 python docker_mirror_setup_release.py
 ```
 ## For Windows User.
-> OS Requirements: Windows 11 or later
-> 
-> Must Have `Winget` command.
+> OS Requirements: 
+> Windows 10 or later
+> Windows Server 2019 or later
+> WSL support or Hyper-V support
+
+* How to install [Docker](https://learn.microsoft.com/en-us/virtualization/windowscontainers/quick-start/set-up-environment?tabs=dockerce#windows-server-2) on Windows
+* How to install [Docker Compose](https://github.com/docker/compose/releases) on Windows
 
 ## Encountered a problem?
 
