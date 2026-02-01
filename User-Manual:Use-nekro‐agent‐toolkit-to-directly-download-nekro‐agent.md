@@ -119,7 +119,7 @@ pipx upgrade nekro-agent-toolkit
 ## Step2:Download the nekro-agent through the nekro-agent-toolkit
 ```bash
 nekro-agent-toolkit -sd $HOME/Desktop/NekroAgent # The Windows policy is strange, ~ is the current directory.
-nekro-agent-toolkit -i --dry-run <data>
+nekro-agent-toolkit -i <data> --dry-run
 cd <data>
 
 vim <data>/.env # Modify the file directory to make it compatible
